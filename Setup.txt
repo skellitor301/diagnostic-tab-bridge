@@ -1,0 +1,23 @@
+Diagnostic Tab Bridge 2.0.1 | Windows and Chrome | Source preview
+
+1. Extract this ZIP to a permanent local folder. If upgrading the old TCG
+   helper, use its original folder. Back up the old folder first.
+2. Run Install-Tab-Check.cmd as your normal Windows user. The installer
+   compiles the native host locally using the .NET Framework C# compiler.
+3. In chrome://extensions turn on Developer mode and choose Load unpacked.
+   Select Extension. For an upgrade, reload the original extension instead.
+   Use only ONE regular profile. Disable other copies.
+4. Click the bridge icon to connect and configure it. Run
+   Check-Tab-Connection.cmd. PASS tests messaging only.
+5. For general use approve each site you want applications to check.
+   Only opt in to opening exact trusted public HTTPS links. This requires
+   a personal VirusTotal API key entered in the extension for this session.
+   Full URL lookup reveals the whole link. Leave it off for private paths.
+   Never paste your API key in a chat or include it in your application.
+6. For TCG v0.1.25, expand Older TCG Diagnostic Suite integration and allow
+   both sites. Enable the helper in game. This is a legacy check only.
+   For no automatic navigation by the game, turn off both Open options.
+   The game can still open links on explicit manual actions.
+7. To remove, uninstall the Chrome extension and run Remove-Tab-Check.cmd.
+
+Read README.md for limits, privacy, examples and verification.

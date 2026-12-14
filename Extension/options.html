@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Diagnostic Tab Bridge</title>
+<style>
+body{max-width:730px;margin:6vh auto;padding:0 20px;background:#111922;color:#ecf4ff;font:16px/1.5 system-ui}
+h1{letter-spacing:-1px}h2{font-size:19px;margin:28px 0 8px}p{color:#bfccda}
+input,button{font:inherit;border-radius:7px;padding:9px 12px;border:1px solid #476278;color:inherit;background:#203345}
+button{cursor:pointer}button:hover{background:#305166}input[type=url]{width:100%;box-sizing:border-box}label{display:block;margin:14px 0}
+#add{background:#89e6ce;color:#112c2a;font-weight:600}#message{color:#89e6ce}
+section{padding:18px;background:#192633;border-radius:14px}li{display:flex;align-items:center;gap:14px;padding:10px 0;overflow-wrap:anywhere;border-bottom:1px solid #324252}li button{margin-left:auto}ul{padding:0}
+</style>
+<h1>Diagnostic Tab Bridge</h1><a style="color:#89e6ce" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>
+<p>Apps running under your Windows account can check specific addresses on approved sites. Checks cover all ports on the same host and scheme in this Chrome profile. Private windows are excluded.</p>
+<section><form id="form"><label for="url">Website or exact link</label><input id="url" type="url" placeholder="https://example.org/dashboard" required>
+<label><input type="checkbox" id="allow"> Also let apps open this exact link in a background tab if missing</label>
+<label><input type="checkbox" id="full" disabled> Share this full public URL with VirusTotal instead of just the hostname</label>
+<p>Automatic opening requires a recent VirusTotal report. By default only the hostname is sent. Domain checks cannot assess individual pages. Full URL mode discloses the entire link, including any private path. Never enable it for private resources.</p>
+<p>Links approved for opening are stored in this profile. Avoid sensitive links, sign-in tokens and links that perform actions.</p>
+<button id="add">Approve</button></form><p id="message" role="status"></p></section>
+<h2>VirusTotal protection</h2>
+<p>Checks for existing tabs are local. Opening a missing link requires a key for this browser session. Unknown, stale, flagged or unavailable reports keep the tab closed. Reputation checks cannot guarantee safety or prevent a later redirect.</p>
+<section><form id="vt"><label for="key">Your VirusTotal API key</label><input type="password" id="key" autocomplete="off" required>
+<button>Use for this session</button> <button type="button" id="forget">Forget key</button></form><p id="state" role="status"></p></section>
+<h2>Sites available for checks</h2><ul id="sites"></ul>
+<h2>Links allowed to open</h2><ul id="open"></ul>
+<details><summary>Older TCG Diagnostic Suite integration</summary><p>Allow both original sites for the two-link check. The game handles opening links.</p><button id="legacy">Allow chatgpt.com and drive.google.com checks</button></details>
+<script src="common.js"></script><script src="options.js"></script></html>

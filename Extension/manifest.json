@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Diagnostic Tab Bridge",
+  "version": "2.0.1",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA28GsYciF5XUzcDuFfTypGC3/BQCQVjC9sYhr3HRVWZBpY0m8/FpvrZ6iEHBTyvQVR6kfkQyCsjh/G66BimO15lXEnFT1f+2SGM0QOXa+NLNrp2q0+IJlMs8DUO5ZQ/2x0VM9SR044EmHusxHoYIkDYYCoq2zJjqyV0+c9eamnYj1T7cX59frATM9BQEFh+LyVNzJPuag4+GCqlpkFhN2snnregD29UFvmghUZX1jwMz2PEgx3qdnqe/qmHW3/nW6y/k+M5GaoC3vpKpGZYCPPttMLfplt3HkSX1ecXCZczDjvLEW6bSdrq5mcDp0jwARPrq44+OHMP2E4i5TquKcxwIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Configure Diagnostic Tab Bridge"
+  },
+  "incognito": "not_allowed",
+  "description": "Let local applications check approved Chrome sites and open approved links only when missing.",
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "options_page": "options.html"
+}
