@@ -4,11 +4,11 @@ A Chrome extension and Windows native messaging host that lets local application
 
 [Setup](Setup.txt) · [Privacy policy](PRIVACY.md) · [Security](SECURITY.md) · [Integration protocol](PROTOCOL.md) · [Testing](TESTING.md) · [MIT license](LICENSE)
 
-**2.0.1 source preview.** See [Setup.txt](Setup.txt) for installation and upgrade steps. Chrome must be running with the extension enabled in one regular profile. No game installation is required.
+**2.0.1 source preview.** See [Setup.txt](Setup.txt) for installation and upgrade steps. Chrome must be running with the extension enabled in one regular profile.
 
 ## AI transparency
 
-OpenAI's ChatGPT assisted with the design and generated substantial portions of the Chrome extension, Windows native host, installer, example client, tests and documentation. Project requirements and user feedback guided the development. The bridge itself uses local URL matching and VirusTotal reputation reports. It does not call an AI model or send browsing data to OpenAI for analysis.
+OpenAI's ChatGPT assisted with the design and generated substantial portions of the Chrome extension, Windows native host, installer, example client, tests and documentation. The bridge itself uses local URL matching and VirusTotal reputation reports. It does not call an AI model or send browsing data to OpenAI for analysis.
 
 Automated tests simulate Chrome and VirusTotal. Live Windows installation, Chrome integration and real reputation lookups remain unverified for this release. No independent security audit has been performed as part of this release. Review the source and permissions before installation.
 
@@ -66,11 +66,11 @@ An allowed result cannot guarantee safety or prevent remote code execution. Repo
 
 ## Compatibility
 
-The Windows registration name and extension ID remain unchanged for upgrades from TCG Chrome Tab Check 1.0.1. The legacy adapter is separate from general URL matching. It requires both original site permissions and returns two match flags. TCG v0.1.25 decides whether to open its own links, so those actions do not use the new VirusTotal gate. To avoid those automatic actions, disable both Open options in the game.
+Version 2 retains the extension ID and Windows host registration from version 1.0.1. The optional legacy adapter checks two sites and returns a match flag for each. Older clients handle navigation themselves, so the bridge’s VirusTotal checks do not cover links they open.
 
 ## Verification
 
-Run `node test.cjs` for simulated Chrome, reputation, legacy and concurrent client tests. The tests use mock data and a temporary directory. No live sites or keys are required.
+Run `node test.cjs` for simulated Chrome, reputation, legacy and concurrent client tests. Run `node test-options.cjs` to check permission removal and session key handling. The tests use mock data and a temporary directory. No live sites or keys are required.
 
 On Windows, confirm the connection check passes. Check an approved URL with its tab open and closed. Try ensure without a key, then with an eligible public link and a valid key. Repeat while the tab is open and verify that only one tab exists. Remove approval and confirm the next check returns denied. Test the legacy adapter separately if used.
 
